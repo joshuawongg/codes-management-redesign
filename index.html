@@ -182,14 +182,15 @@ button { font-family: inherit; }
 
 .list-pane.is-grid .list-row {
   display: grid;
-  grid-template-columns: 100px minmax(0, 1fr) 170px;
+  grid-template-columns: 115px minmax(0, 1fr) 180px;
+  grid-template-rows: 1fr;
+  grid-auto-flow: dense;
   align-items: center;
-  gap: 10px;
-  padding: 6px 12px;
-  height: 32px;
+  column-gap: 14px;
+  padding: 0 14px;
+  height: 34px;
   border-radius: 0;
   border: none;
-  border-top: 1px solid transparent;
   border-bottom: 1px solid var(--color-border);
   margin-bottom: 0;
   transition: background 80ms ease;
@@ -197,15 +198,20 @@ button { font-family: inherit; }
 }
 
 /* When a row has no tertiary metadata, collapse the third column so secondary
-   fills the rest of the row (e.g. Scanned File Types). */
+   fills the rest of the row (e.g. Scanned File Types, App Status). */
 .list-pane.is-grid .list-row:not(:has(.list-row__tertiary)) {
-  grid-template-columns: 100px minmax(0, 1fr);
+  grid-template-columns: 115px minmax(0, 1fr);
 }
 
+/* Zebra striping for grid view scannability */
+.list-pane.is-grid .list-row:nth-child(odd of .list-row) {
+  background: color-mix(in srgb, var(--color-surface-alt) 50%, transparent);
+}
 .list-pane.is-grid .list-row:hover {
   background: var(--color-surface-alt);
 }
-.list-pane.is-grid .list-row.is-active {
+.list-pane.is-grid .list-row.is-active,
+.list-pane.is-grid .list-row.is-active:nth-child(odd of .list-row) {
   background: color-mix(in srgb, var(--accent) 10%, transparent);
   box-shadow: inset 3px 0 0 var(--accent);
 }
@@ -219,45 +225,83 @@ button { font-family: inherit; }
   display: contents;
 }
 
-/* Explicit column placement so the source order (primary, tertiary, secondary)
-   doesn't matter — we always render: code | name | metadata. */
+/* Explicit row + column placement so the DOM order (primary, tertiary, secondary)
+   doesn't make secondary skip to row 2. All three sit on row 1. */
 .list-pane.is-grid .list-row__primary {
+  grid-row: 1;
   grid-column: 1;
   font-size: var(--fz-small);
+  font-weight: 600;
+  line-height: 1;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 .list-pane.is-grid .list-row__secondary {
+  grid-row: 1;
   grid-column: 2;
   font-size: var(--fz-small);
+  line-height: 1;
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .list-pane.is-grid .list-row__tertiary {
+  grid-row: 1;
   grid-column: 3;
   font-size: var(--fz-caption);
+  line-height: 1;
   margin: 0;
   text-align: right;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
-/* Group labels in grid mode — narrower band, still visible */
+/* Group labels in grid mode — span full width as a real section header */
 .list-pane.is-grid .list-group-label {
-  padding: 10px 14px 4px;
+  padding: 12px 14px 4px;
   background: var(--color-surface-alt);
   border-bottom: 1px solid var(--color-border);
+  font-weight: 700;
 }
 
 /* Inline create form keeps its card look even in grid mode */
 .list-pane.is-grid .create-form {
   margin: 8px 10px;
+}
+
+/* NEW badge for unsaved rows — disable in grid view (would overflow the
+   100px primary column). The amber left stripe already signals "new". */
+.list-pane.is-grid .list-row.is-new .list-row__primary::after {
+  content: none;
+}
+
+/* Cleaner is-new visual in grid view: just an amber left stripe and tint,
+   no fighting gradient with the column borders. */
+.list-pane.is-grid .list-row.is-new,
+.list-pane.is-grid .list-row.is-new:nth-child(odd of .list-row) {
+  background: color-mix(in srgb, var(--color-warning) 10%, transparent);
+  box-shadow: inset 3px 0 0 var(--color-warning);
+}
+.list-pane.is-grid .list-row.is-new.is-active,
+.list-pane.is-grid .list-row.is-new.is-active:nth-child(odd of .list-row) {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+/* Inactive pill placement — keep it visible at the end of the row */
+.list-pane.is-grid .list-row__secondary .pill {
+  vertical-align: middle;
+  height: 18px;
+  padding: 0 7px;
+  font-size: 10px;
+  margin-left: 6px;
 }
 
 .eyebrow {
@@ -2018,28 +2062,6 @@ button { font-family: inherit; }
   </div>
 
   <!-- ════════════════════════════════════════════════════════════════
-       Hero search bar
-       Placeholder text adapts to the active type.
-       ═════════════════════════════════════════════════════════════ -->
-  <div class="search-bar">
-    <i class="fa fa-search search-bar__icon"></i>
-    <input id="search-input"
-           class="search-bar__input"
-           type="text"
-           placeholder="Search majors by code, name, college, or department…">
-    <button class="search-bar__clear" id="search-clear" title="Clear (Esc)" hidden>
-      <i class="fa fa-times"></i>
-    </button>
-  </div>
-  <div class="search-hints">
-    <span class="hint-label">Try</span>
-    <button class="hint-chip" data-hint="CIS">CIS</button>
-    <button class="hint-chip" data-hint="Computer">Computer Science</button>
-    <button class="hint-chip" data-hint="engineering">engineering</button>
-    <button class="hint-chip" data-hint="inactive">inactive</button>
-  </div>
-
-  <!-- ════════════════════════════════════════════════════════════════
        Body — three-pane grid
        ═════════════════════════════════════════════════════════════ -->
   <div class="body">
@@ -2272,24 +2294,10 @@ button { font-family: inherit; }
             <option value="closed">Status: closed</option>
             <option value="">Status: all</option>
           </select>
-          <span class="list-pane__count" id="hs-count" data-total="22" hidden>22 of 30,418</span>
+          <span class="list-pane__count" id="hs-count" data-total="22">22 of 30,418</span>
         </div>
 
-        <!-- Empty state by default -->
-        <div class="list-empty" id="hs-empty">
-          <i class="fa fa-search list-empty__icon"></i>
-          <div class="list-empty__title">Search 30,418 high schools</div>
-          <div class="list-empty__hint">Type a school name, city, or CEEB code in the search bar above.</div>
-          <div class="list-empty__chips">
-            <button class="hint-chip" data-hint="raleigh">raleigh</button>
-            <button class="hint-chip" data-hint="charlotte">charlotte</button>
-            <button class="hint-chip" data-hint="ALPHA">ALPHA: Sarah</button>
-            <button class="hint-chip" data-hint="magnet">magnet</button>
-          </div>
-        </div>
-
-        <!-- Results (shown when a search is active) -->
-        <div class="list-scroll" id="hs-results" hidden>
+        <div class="list-scroll" id="hs-results">
           <button class="list-row is-active" data-state="NC"><div class="list-row__primary-stacked"><span class="list-row__primary">370003</span><span class="list-row__tertiary">Apex, NC · Public · ALPHA: Sarah Johnson</span></div><span class="list-row__secondary">Apex High School</span></button>
           <button class="list-row" data-state="NC"><div class="list-row__primary-stacked"><span class="list-row__primary">370015</span><span class="list-row__tertiary">Cary, NC · Public · ALPHA: Mike Chen</span></div><span class="list-row__secondary">Cary High School</span></button>
           <button class="list-row" data-state="NC"><div class="list-row__primary-stacked"><span class="list-row__primary">370022</span><span class="list-row__tertiary">Raleigh, NC · Charter</span></div><span class="list-row__secondary">Raleigh Charter High School</span></button>
@@ -2330,25 +2338,10 @@ button { font-family: inherit; }
             <option value="4-Year">4-Year</option>
             <option value="2-Year">2-Year</option>
           </select>
-          <span class="list-pane__count" id="college-count" data-total="16" hidden>16 of 4,762</span>
+          <span class="list-pane__count" id="college-count" data-total="16">16 of 4,762</span>
         </div>
 
-        <div class="list-empty" id="college-empty">
-          <i class="fa fa-search list-empty__icon"></i>
-          <div class="list-empty__title">Search 4,762 colleges</div>
-          <div class="list-empty__hint">Type a college name, CEEB, or FICE code in the search bar above. Or search externally on College Board.</div>
-          <div class="list-empty__chips">
-            <button class="hint-chip" data-hint="duke">duke</button>
-            <button class="hint-chip" data-hint="UNC">UNC</button>
-            <button class="hint-chip" data-hint="virginia">virginia</button>
-            <button class="hint-chip" data-hint="community">community</button>
-          </div>
-          <button class="btn btn--ghost btn--sm" data-cb-search style="margin-top:8px;">
-            <i class="fa fa-external-link"></i> Search College Board
-          </button>
-        </div>
-
-        <div class="list-scroll" id="college-results" hidden>
+        <div class="list-scroll" id="college-results">
           <button class="list-row" data-state="SC" data-type="4-Year"><div class="list-row__primary-stacked"><span class="list-row__primary">003425</span><span class="list-row__tertiary">Clemson, SC · 4-Year · FICE 003425 · Tier 2</span></div><span class="list-row__secondary">Clemson University</span></button>
           <button class="list-row" data-state="SC" data-type="4-Year"><div class="list-row__primary-stacked"><span class="list-row__primary">003428</span><span class="list-row__tertiary">Charleston, SC · 4-Year · FICE 003428 · Tier 3</span></div><span class="list-row__secondary">College of Charleston</span></button>
           <button class="list-row" data-state="SC" data-type="4-Year"><div class="list-row__primary-stacked"><span class="list-row__primary">003448</span><span class="list-row__tertiary">Columbia, SC · 4-Year · FICE 003448 · Tier 2</span></div><span class="list-row__secondary">University of South Carolina</span></button>
@@ -4011,9 +4004,6 @@ button { font-family: inherit; }
   const pageSubtitle    = $('#page-subtitle');
   const btnNewLabel     = $('#btn-new-label');
   const btnNew          = $('#btn-new');
-  const searchInput     = $('#search-input');
-  const searchClear     = $('#search-clear');
-  const hintsContainer  = $('.search-hints');
   const saveBar         = $('#save-bar');
   const createFormHost  = $('#create-form-host');
 
@@ -4042,23 +4032,6 @@ button { font-family: inherit; }
     pageTitleChip.textContent = meta.chip;
     pageSubtitle.textContent  = meta.subtitle;
     btnNewLabel.textContent   = meta.newLabel;
-    searchInput.placeholder   = meta.searchPlaceholder;
-
-    const hintLabel = hintsContainer.querySelector('.hint-label');
-    hintsContainer.innerHTML = '';
-    hintsContainer.appendChild(hintLabel);
-    meta.hints.forEach(text => {
-      const b = document.createElement('button');
-      b.className = 'hint-chip';
-      b.dataset.hint = text;
-      b.textContent = text;
-      b.addEventListener('click', () => applySearch(text));
-      hintsContainer.appendChild(b);
-    });
-
-    searchInput.value = '';
-    searchClear.hidden = true;
-    refreshCeebVisibility('');
 
     // Reset chip filter to first chip ("All") on this type's list
     const newList = $('.list-content[data-type="' + type + '"]');
@@ -4084,51 +4057,11 @@ button { font-family: inherit; }
     });
   });
 
-  // ── Search ─────────────────────────────────────────────────────────────────
-  function applySearch(text) {
-    searchInput.value = text;
-    searchClear.hidden = !text;
-    refreshCeebVisibility(text);
-    searchInput.focus();
-  }
-
-  function refreshCeebVisibility(query) {
-    // Show the results pane if there's a search query OR a State/Type
-    // toolbar filter is set. Status filter is excluded — it defaults to "open"
-    // and is a refinement, not an intent-to-search signal.
-    const hasQuery = !!query;
-    const list = $('.list-content.is-active');
-    const stateOrType = list
-      ? $$('.toolbar-filter[data-filter-attr="state"], .toolbar-filter[data-filter-attr="type"]', list)
-          .some(sel => sel.value !== '')
-      : false;
-    const showResults = hasQuery || stateOrType;
-
-    ['hs', 'college'].forEach(prefix => {
-      const empty   = $('#' + prefix + '-empty');
-      const results = $('#' + prefix + '-results');
-      const count   = $('#' + prefix + '-count');
-      if (!empty || !results) return;
-      empty.hidden   = showResults;
-      results.hidden = !showResults;
-      if (count) count.hidden = !showResults;
-    });
-  }
-
-  searchInput.addEventListener('input', () => {
-    const q = searchInput.value;
-    searchClear.hidden = !q;
-    refreshCeebVisibility(q);
-    applyMiddleListFilter();
-  });
-  searchClear.addEventListener('click', () => applySearch(''));
-
-  // ── Middle list filtering — search + chip filter + toolbar selects ─────────
+  // ── Middle list filtering — chip filter + toolbar selects ──────────────────
   function applyMiddleListFilter() {
     const list = $('.list-content.is-active');
     if (!list) return;
 
-    const query = searchInput.value.trim().toLowerCase();
     const activeChip = list.querySelector('.filter-chip-group .filter-chip.is-active');
     const chipValue = activeChip?.dataset.value ?? '';
     const filterGroup = list.querySelector('.filter-chip-group');
@@ -4151,15 +4084,6 @@ button { font-family: inherit; }
     let visible = 0;
     rows.forEach(row => {
       let show = true;
-
-      if (query) {
-        const haystack = (
-          (row.querySelector('.list-row__primary')?.textContent || '') + ' ' +
-          (row.querySelector('.list-row__secondary')?.textContent || '') + ' ' +
-          (row.querySelector('.list-row__tertiary')?.textContent || '')
-        ).toLowerCase();
-        if (!haystack.includes(query)) show = false;
-      }
 
       if (show && chipValue && chipAttr) {
         const rowVal = row.getAttribute(chipAttr);
@@ -4210,7 +4134,7 @@ button { font-family: inherit; }
         if (!msg) {
           msg = document.createElement('div');
           msg.className = 'list-no-match';
-          msg.innerHTML = '<i class="fa fa-search"></i><span>No matches</span><span style="font-size:11px;">Try clearing the search or chip filter.</span>';
+          msg.innerHTML = '<i class="fa fa-filter"></i><span>No matches</span><span style="font-size:11px;">Try clearing a chip or toolbar filter.</span>';
           scroll.appendChild(msg);
         }
       } else if (msg) {
@@ -4219,22 +4143,10 @@ button { font-family: inherit; }
     }
   }
 
-  $$('.search-hints .hint-chip').forEach(b => {
-    b.addEventListener('click', () => applySearch(b.dataset.hint));
-  });
-  $$('.list-empty .hint-chip').forEach(b => {
-    b.addEventListener('click', () => applySearch(b.dataset.hint));
-  });
-
   // ── Inline create form ─────────────────────────────────────────────────────
   function showCreateForm(type) {
     const config = CREATE_FORMS[type];
     if (!config) return;
-
-    // For CEEB types, also surface the results list since the new row will go there
-    if (type === 'high-schools' || type === 'colleges') {
-      refreshCeebVisibility('new'); // any truthy value
-    }
 
     const form = document.createElement('div');
     form.className = 'create-form';
@@ -5380,7 +5292,6 @@ button { font-family: inherit; }
   // ── Toolbar filter selects (State, Status, Type, etc.) ─────────────────────
   document.addEventListener('change', (e) => {
     if (e.target.matches('.toolbar-filter')) {
-      refreshCeebVisibility(searchInput.value.trim());
       applyMiddleListFilter();
     }
   });
@@ -5605,25 +5516,12 @@ button { font-family: inherit; }
 
   // ── Keyboard shortcuts ─────────────────────────────────────────────────────
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') {
-      if (createFormHost.firstChild) {
-        hideCreateForm();
-        return;
-      }
-      if (document.activeElement === searchInput) {
-        applySearch('');
-        return;
-      }
+    // Esc closes any open create form
+    if (e.key === 'Escape' && createFormHost.firstChild) {
+      hideCreateForm();
+      return;
     }
-    if (e.key === '/' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
-      e.preventDefault();
-      searchInput.focus();
-    }
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-      e.preventDefault();
-      searchInput.focus();
-    }
-    // Ctrl+N → trigger "+ New {type}"
+    // Ctrl/Cmd + N → trigger "+ New {type}"
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'n') {
       e.preventDefault();
       showCreateForm(activeType());
