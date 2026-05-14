@@ -2070,7 +2070,7 @@ button { font-family: inherit; }
     <aside class="sidebar">
       <div class="sidebar__header">
         <span class="sidebar__title">Code Types</span>
-        <span class="pill sidebar__count">7</span>
+        <span class="pill sidebar__count">10</span>
       </div>
       <nav class="sidebar__list" id="type-nav">
 
@@ -2104,6 +2104,27 @@ button { font-family: inherit; }
           <i class="fa fa-tags sidebar__item-icon"></i>
           <span class="sidebar__item-name">General Codes</span>
           <span class="sidebar__item-badge">47</span>
+        </button>
+
+        <div class="sidebar__divider"></div>
+        <div class="sidebar__group-label">Workflow</div>
+
+        <button class="sidebar__item" data-type="tour-types">
+          <i class="fa fa-map-signs sidebar__item-icon"></i>
+          <span class="sidebar__item-name">Tour Types</span>
+          <span class="sidebar__item-badge">6</span>
+        </button>
+
+        <button class="sidebar__item" data-type="missing-items">
+          <i class="fa fa-check-square-o sidebar__item-icon"></i>
+          <span class="sidebar__item-name">Missing Items</span>
+          <span class="sidebar__item-badge">15</span>
+        </button>
+
+        <button class="sidebar__item" data-type="default-mailings">
+          <i class="fa fa-paper-plane-o sidebar__item-icon"></i>
+          <span class="sidebar__item-name">Default Mailings</span>
+          <span class="sidebar__item-badge">10</span>
         </button>
 
         <div class="sidebar__divider"></div>
@@ -2458,6 +2479,77 @@ button { font-family: inherit; }
             </div>
             <span class="list-row__secondary">Banner Sync Codes</span>
           </button>
+        </div>
+      </div>
+
+      <!-- ╔═════ TOUR TYPES list ═════╗ -->
+      <div class="list-content" data-type="tour-types">
+        <div class="list-pane__toolbar">
+          <span class="list-pane__toolbar-label">All tour types</span>
+          <span class="list-pane__count" data-total="6">6</span>
+        </div>
+        <div class="list-scroll">
+          <button class="list-row is-active"><div class="list-row__primary-stacked"><span class="list-row__primary">STANDARD</span><span class="list-row__tertiary">Reminder 7d · 80% warn</span></div><span class="list-row__secondary">Standard Campus Tour</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">GROUP</span><span class="list-row__tertiary">Reminder 14d · 90% warn · Group</span></div><span class="list-row__secondary">Group Tour (10+ visitors)</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">HONORS</span><span class="list-row__tertiary">Reminder 5d · 75% warn</span></div><span class="list-row__secondary">Honors Program Tour</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">ATHLETICS</span><span class="list-row__tertiary">Reminder 3d · 70% warn</span></div><span class="list-row__secondary">Athletics Recruitment Tour</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">ARTS</span><span class="list-row__tertiary">Reminder 7d · 80% warn</span></div><span class="list-row__secondary">Arts &amp; Music Tour</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">VIRTUAL</span><span class="list-row__tertiary">Reminder 1d · 95% warn</span></div><span class="list-row__secondary">Virtual Tour (legacy) <span class="pill pill--inactive" style="margin-left:6px;">inactive</span></span></button>
+        </div>
+      </div>
+
+      <!-- ╔═════ MISSING ITEMS list ═════╗ -->
+      <div class="list-content" data-type="missing-items">
+        <div class="list-pane__toolbar">
+          <span class="list-pane__toolbar-label">All items</span>
+          <span class="list-pane__count" data-total="15">15</span>
+        </div>
+        <div class="list-scroll">
+
+          <div class="list-group-label">Application Documents</div>
+          <button class="list-row is-active"><div class="list-row__primary-stacked"><span class="list-row__primary">#101</span><span class="list-row__tertiary">Application Documents</span></div><span class="list-row__secondary">Personal Statement</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#102</span><span class="list-row__tertiary">Application Documents</span></div><span class="list-row__secondary">Application Fee Waiver</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#103</span><span class="list-row__tertiary">Application Documents</span></div><span class="list-row__secondary">Supplemental Essay</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#104</span><span class="list-row__tertiary">Application Documents</span></div><span class="list-row__secondary">Activities &amp; Awards List</span></button>
+
+          <div class="list-group-label">Standardized Tests</div>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#142</span><span class="list-row__tertiary">Standardized Tests</span></div><span class="list-row__secondary">Official SAT Scores</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#143</span><span class="list-row__tertiary">Standardized Tests</span></div><span class="list-row__secondary">Official ACT Scores</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#144</span><span class="list-row__tertiary">Standardized Tests</span></div><span class="list-row__secondary">TOEFL / IELTS (international)</span></button>
+
+          <div class="list-group-label">Recommendations</div>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#201</span><span class="list-row__tertiary">Recommendations</span></div><span class="list-row__secondary">Counselor Recommendation</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#202</span><span class="list-row__tertiary">Recommendations</span></div><span class="list-row__secondary">Teacher Recommendation</span></button>
+
+          <div class="list-group-label">Transcripts</div>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#221</span><span class="list-row__tertiary">Transcripts</span></div><span class="list-row__secondary">High School Transcript (official)</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#222</span><span class="list-row__tertiary">Transcripts</span></div><span class="list-row__secondary">Mid-Year Report</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#223</span><span class="list-row__tertiary">Transcripts</span></div><span class="list-row__secondary">Final HS Transcript</span></button>
+
+          <div class="list-group-label">Financial Aid</div>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#301</span><span class="list-row__tertiary">Financial Aid</span></div><span class="list-row__secondary">FAFSA Submitted</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#302</span><span class="list-row__tertiary">Financial Aid</span></div><span class="list-row__secondary">CSS Profile</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">#303</span><span class="list-row__tertiary">Financial Aid</span></div><span class="list-row__secondary">Verification Documents <span class="pill pill--inactive" style="margin-left:6px;">inactive</span></span></button>
+        </div>
+      </div>
+
+      <!-- ╔═════ DEFAULT MAILINGS list ═════╗ -->
+      <div class="list-content" data-type="default-mailings">
+        <div class="list-pane__toolbar">
+          <span class="list-pane__toolbar-label">All mailings</span>
+          <span class="list-pane__count" data-total="10">10</span>
+        </div>
+        <div class="list-scroll">
+          <button class="list-row is-active"><div class="list-row__primary-stacked"><span class="list-row__primary">ADMIT_LTR</span><span class="list-row__tertiary">Decision · ID 142</span></div><span class="list-row__secondary">Standard Admission Letter</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">DENY_LTR</span><span class="list-row__tertiary">Decision · ID 143</span></div><span class="list-row__secondary">Denial Letter</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">WAITLIST_LTR</span><span class="list-row__tertiary">Decision · ID 144</span></div><span class="list-row__secondary">Waitlist Notification</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">DEPOSIT_RCPT</span><span class="list-row__tertiary">Confirmation · ID 201</span></div><span class="list-row__secondary">Deposit Receipt</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">WELCOME_PKT</span><span class="list-row__tertiary">Onboarding · ID 202</span></div><span class="list-row__secondary">Welcome Packet</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">HOUSING_APP</span><span class="list-row__tertiary">Forms · ID 221</span></div><span class="list-row__secondary">Housing Application Form</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">ORIENTATION</span><span class="list-row__tertiary">Onboarding · ID 222</span></div><span class="list-row__secondary">Orientation Invitation</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">FA_AWARD</span><span class="list-row__tertiary">Financial · ID 223</span></div><span class="list-row__secondary">Financial Aid Award Letter</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">TXN_RECEIPT</span><span class="list-row__tertiary">Confirmation · ID 224</span></div><span class="list-row__secondary">Transaction Receipt</span></button>
+          <button class="list-row"><div class="list-row__primary-stacked"><span class="list-row__primary">SCHL_AWARD</span><span class="list-row__tertiary">Decision · ID 225</span></div><span class="list-row__secondary">Scholarship Award Letter</span></button>
         </div>
       </div>
 
@@ -3719,6 +3811,308 @@ button { font-family: inherit; }
         </div>
       </div>
 
+      <!-- ╔═════ TOUR TYPES detail ═════╗ -->
+      <div class="detail-content" data-type="tour-types">
+        <div class="detail-pane__header">
+          <div class="detail-pane__title">
+            <p class="detail-pane__eyebrow">TOUR TYPE · STANDARD</p>
+            <h2>Standard Campus Tour</h2>
+            <p class="detail-pane__subtitle">Reminder 7 days out · Warning at 80% capacity · Individual tour</p>
+          </div>
+          <div class="detail-pane__actions">
+            <button class="btn btn--danger btn--sm"><i class="fa fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <nav class="detail-tabs">
+          <button class="detail-tabs__tab is-active" data-tab="details">Details</button>
+        </nav>
+
+        <div class="detail-body">
+          <div class="detail-tab-content is-active" data-tab="details">
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Identity</span>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field__label">Tour Type <span style="color:var(--color-danger)">*</span></label>
+                  <input class="field__input field__input--mono" data-field="tourType" value="STANDARD">
+                </div>
+                <div class="field">
+                  <label class="field__label">&nbsp;</label>
+                  <label class="check-row"><input type="checkbox" data-field="groupTour"> This is a Group Tour</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Capacity &amp; Reminders</span>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field__label">Reminder Days</label>
+                  <input class="field__input" type="number" data-field="reminderDays" value="7">
+                  <span class="field__hint">Send reminder email this many days before the tour</span>
+                </div>
+                <div class="field">
+                  <label class="field__label">Warning Threshold (%)</label>
+                  <input class="field__input" type="number" data-field="warningThreshold" value="80">
+                  <span class="field__hint">Trigger warning email when registrations hit this % of capacity</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Email Notifications</span>
+                <span class="detail-section__hint">Auto-send emails at key moments in the tour lifecycle — click the eye icon to preview each</span>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field__label">Confirm Request</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="confirmRequest" style="flex:1;"><option>T-201 — Tour request received</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Confirmation Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="confirmation" style="flex:1;"><option>T-202 — Tour confirmed</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Cancellation Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="cancellation" style="flex:1;"><option>T-203 — Tour cancelled</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Special Assistance Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="specialAssistance" style="flex:1;"><option>T-204 — Special-assist request</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Cancel Special Assistance</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="specialAssistCancel" style="flex:1;"><option>(none)</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Reminder Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="reminder" style="flex:1;"><option>T-205 — Tour reminder</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Tour Attended Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="tourAttended" style="flex:1;"><option>T-206 — Thanks for visiting</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">No-Show Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="tourDidNotAttend" style="flex:1;"><option>T-207 — Missed your tour</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Warning Threshold Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="warningThresholdEmail" style="flex:1;"><option>T-208 — Tour nearly full</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+                <div class="field">
+                  <label class="field__label">Not Approved Email</label>
+                  <div style="display:flex; gap:6px;">
+                    <select class="field__select" data-field="notApproved" style="flex:1;"><option>(none)</option></select>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Text Message Reminder</span>
+                <span class="detail-section__hint">SMS sent to attendees with a phone number on file — keep under 160 characters; use <code>{Date}</code> / <code>{Time}</code> / <code>{Name}</code> placeholders</span>
+              </div>
+              <div class="field-grid field-grid--1col">
+                <div class="field">
+                  <textarea class="field__textarea" data-field="smsReminder" rows="3" placeholder="Text to send when reminding about the tour"></textarea>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="detail-pane__footer">
+          <i class="fa fa-clock-o"></i>
+          Last edited Apr 22, 2026 · by Sarah Johnson
+          <div class="detail-pane__footer-actions">
+            <button class="btn btn--ghost btn--sm">Cancel</button>
+            <button class="btn btn--primary btn--sm">Save changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ╔═════ MISSING ITEMS detail ═════╗ -->
+      <div class="detail-content" data-type="missing-items">
+        <div class="detail-pane__header">
+          <div class="detail-pane__title">
+            <p class="detail-pane__eyebrow">MISSING ITEM · #101</p>
+            <h2>Personal Statement</h2>
+            <p class="detail-pane__subtitle">Group: Application Documents · Active</p>
+          </div>
+          <div class="detail-pane__actions">
+            <button class="btn btn--danger btn--sm"><i class="fa fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <nav class="detail-tabs">
+          <button class="detail-tabs__tab is-active" data-tab="details">Details</button>
+        </nav>
+
+        <div class="detail-body">
+          <div class="detail-tab-content is-active" data-tab="details">
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Identity</span>
+              </div>
+              <div class="field-grid">
+                <div class="field field--span-2">
+                  <label class="field__label">Checklist Item <span style="color:var(--color-danger)">*</span></label>
+                  <input class="field__input" data-field="missingItem" value="Personal Statement">
+                  <span class="field__hint">Shown in the applicant's checklist and in counselor reports</span>
+                </div>
+                <div class="field field--span-2">
+                  <label class="field__label">Group</label>
+                  <select class="field__select" data-field="missingItemGroup"><option>Application Documents</option></select>
+                  <span class="field__hint">Sourced from <code>MISSING ITEM GROUPS</code> general code list — drag-and-drop in the original UI</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Web Text</span>
+                <span class="detail-section__hint">What the applicant sees in their portal checklist when this item is outstanding</span>
+              </div>
+              <div class="field-grid field-grid--1col">
+                <div class="field">
+                  <textarea class="field__textarea" data-field="webText" rows="4" placeholder="Type text that appears on the Web…">Upload a one-page personal statement (PDF) describing why you are applying to our program and what you hope to achieve.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Email Text</span>
+                <span class="detail-section__hint">Inserted into the missing-items reminder email</span>
+              </div>
+              <div class="field-grid field-grid--1col">
+                <div class="field">
+                  <textarea class="field__textarea" data-field="emailText" rows="4" placeholder="Type text that appears in email…">Personal Statement: A one-page essay (PDF) describing your motivation for applying. Submit via your applicant portal.</textarea>
+                </div>
+              </div>
+            </div>
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Status</span>
+              </div>
+              <div class="check-grid">
+                <label class="check-row"><input type="checkbox" data-field="inactive"> Inactive</label>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="detail-pane__footer">
+          <i class="fa fa-clock-o"></i>
+          Last edited Mar 14, 2026 · by Lisa Park
+          <div class="detail-pane__footer-actions">
+            <button class="btn btn--ghost btn--sm">Cancel</button>
+            <button class="btn btn--primary btn--sm">Save changes</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ╔═════ DEFAULT MAILINGS detail ═════╗ -->
+      <div class="detail-content" data-type="default-mailings">
+        <div class="detail-pane__header">
+          <div class="detail-pane__title">
+            <p class="detail-pane__eyebrow">DEFAULT MAILING · ADMIT_LTR</p>
+            <h2>Standard Admission Letter</h2>
+            <p class="detail-pane__subtitle">Type: Decision · ID 142</p>
+          </div>
+          <div class="detail-pane__actions">
+            <button class="btn btn--danger btn--sm"><i class="fa fa-trash"></i> Delete</button>
+          </div>
+        </div>
+
+        <nav class="detail-tabs">
+          <button class="detail-tabs__tab is-active" data-tab="details">Details</button>
+        </nav>
+
+        <div class="detail-body">
+          <div class="detail-tab-content is-active" data-tab="details">
+
+            <div class="detail-section">
+              <div class="detail-section__header">
+                <span class="detail-section__title">Mailing</span>
+                <span class="detail-section__hint">Default mailings are templates queued by status changes and other workflow events</span>
+              </div>
+              <div class="field-grid">
+                <div class="field">
+                  <label class="field__label">Mailing Code <span style="color:var(--color-danger)">*</span></label>
+                  <input class="field__input field__input--mono" data-field="mailingCode" value="ADMIT_LTR">
+                </div>
+                <div class="field">
+                  <label class="field__label">Mailing Type</label>
+                  <select class="field__select" data-field="mailingType"><option>Decision</option></select>
+                  <span class="field__hint">Determines the trigger workflow</span>
+                </div>
+                <div class="field field--span-2">
+                  <label class="field__label">Description</label>
+                  <input class="field__input" data-field="mailingDescription" value="Standard Admission Letter">
+                </div>
+                <div class="field">
+                  <label class="field__label">Mailing ID</label>
+                  <input class="field__input" data-field="mailingId" value="142" readonly>
+                  <span class="field__hint">System-assigned</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <div class="detail-pane__footer">
+          <i class="fa fa-clock-o"></i>
+          Last edited Feb 8, 2026 · by Mike Chen
+          <div class="detail-pane__footer-actions">
+            <button class="btn btn--ghost btn--sm">Cancel</button>
+            <button class="btn btn--primary btn--sm">Save changes</button>
+          </div>
+        </div>
+      </div>
+
     </section>
   </div>
 
@@ -3789,6 +4183,30 @@ button { font-family: inherit; }
       newLabel: 'New code list',
       searchPlaceholder: 'Search code lists by name or category…',
       hints: ['race', 'state', 'imports', 'gender']
+    },
+    'tour-types': {
+      name: 'Tour Types',
+      chip: '6 tour types',
+      subtitle: 'Campus tour configurations — capacity rules and lifecycle emails per type',
+      newLabel: 'New tour type',
+      searchPlaceholder: 'Search tour types…',
+      hints: ['STANDARD', 'GROUP', 'virtual']
+    },
+    'missing-items': {
+      name: 'Missing Items',
+      chip: '15 checklist items',
+      subtitle: 'Applicant-checklist items grouped by category — web + email text per item',
+      newLabel: 'New missing item',
+      searchPlaceholder: 'Search missing items…',
+      hints: ['transcript', 'SAT', 'FAFSA']
+    },
+    'default-mailings': {
+      name: 'Default Mailings',
+      chip: '10 mailings',
+      subtitle: 'Mailing templates queued by status changes and workflow events',
+      newLabel: 'New mailing',
+      searchPlaceholder: 'Search default mailings…',
+      hints: ['admit', 'deposit', 'welcome']
     },
     'high-schools': {
       name: 'High Schools',
@@ -3928,6 +4346,65 @@ button { font-family: inherit; }
         subtitle: (d.city || '—') + ', ' + (d.state || '—') + ' · New (unsaved)'
       })
     },
+    'tour-types': {
+      title: 'New tour type',
+      fields: [
+        { key: 'tourType', label: 'Tour Type', mono: true, required: true, placeholder: 'e.g. STEM',
+          hint: 'Unique short code — uppercase, no spaces. Must not conflict with an existing tour type.' },
+        { key: 'name',     label: 'Display Name', required: true, placeholder: 'e.g. STEM Discovery Tour' },
+        { key: 'groupTour', label: 'Group Tour?', type: 'select', options: ['No', 'Yes'],
+          hint: 'Group tours have different capacity and reminder rules' }
+      ],
+      rowBuilder: (d) => ({
+        primary: d.tourType,
+        tertiary: 'Reminder 7d · 80% warn' + (d.groupTour === 'Yes' ? ' · Group' : ''),
+        secondary: d.name
+      }),
+      detailUpdate: (d) => ({
+        eyebrow: 'TOUR TYPE · ' + d.tourType,
+        title: d.name,
+        subtitle: 'New (unsaved) · ' + (d.groupTour === 'Yes' ? 'Group tour' : 'Individual tour')
+      })
+    },
+    'missing-items': {
+      title: 'New missing item',
+      fields: [
+        { key: 'missingItem', label: 'Checklist Item', required: true, placeholder: 'e.g. International Student Visa', span: 2 },
+        { key: 'missingItemGroup', label: 'Group', type: 'select', required: true,
+          options: ['Application Documents', 'Standardized Tests', 'Recommendations', 'Transcripts', 'Financial Aid', 'Other'],
+          hint: 'Sourced from the MISSING ITEM GROUPS general code list' }
+      ],
+      rowBuilder: (d) => ({
+        primary: '#NEW',
+        tertiary: d.missingItemGroup || 'Other',
+        secondary: d.missingItem
+      }),
+      detailUpdate: (d) => ({
+        eyebrow: 'MISSING ITEM · #NEW',
+        title: d.missingItem,
+        subtitle: 'Group: ' + (d.missingItemGroup || 'Other') + ' · New (unsaved)'
+      })
+    },
+    'default-mailings': {
+      title: 'New default mailing',
+      fields: [
+        { key: 'mailingCode', label: 'Mailing Code', mono: true, required: true, placeholder: 'e.g. APPT_RMNDR',
+          hint: 'Short uppercase code with underscores' },
+        { key: 'mailingDescription', label: 'Description', required: true, placeholder: 'e.g. Appointment Reminder' },
+        { key: 'mailingType', label: 'Mailing Type', type: 'select',
+          options: ['Decision', 'Confirmation', 'Onboarding', 'Forms', 'Financial', 'Other'] }
+      ],
+      rowBuilder: (d) => ({
+        primary: d.mailingCode,
+        tertiary: (d.mailingType || 'Other') + ' · ID —',
+        secondary: d.mailingDescription
+      }),
+      detailUpdate: (d) => ({
+        eyebrow: 'DEFAULT MAILING · ' + d.mailingCode,
+        title: d.mailingDescription,
+        subtitle: 'Type: ' + (d.mailingType || 'Other') + ' · New (unsaved)'
+      })
+    },
     'colleges': {
       title: 'New college',
       fields: [
@@ -3977,6 +4454,21 @@ button { font-family: inherit; }
     }),
     'general-codes': (r) => ({
       eyebrow: 'GENERAL CODES · ' + r.primary,
+      title: r.secondary,
+      subtitle: r.tertiary
+    }),
+    'tour-types': (r) => ({
+      eyebrow: 'TOUR TYPE · ' + r.primary,
+      title: r.secondary.replace(/inactive/i, '').trim(),
+      subtitle: r.tertiary
+    }),
+    'missing-items': (r) => ({
+      eyebrow: 'MISSING ITEM · ' + r.primary,
+      title: r.secondary.replace(/inactive/i, '').trim(),
+      subtitle: 'Group: ' + r.tertiary
+    }),
+    'default-mailings': (r) => ({
+      eyebrow: 'DEFAULT MAILING · ' + r.primary,
       title: r.secondary,
       subtitle: r.tertiary
     }),
@@ -4751,6 +5243,240 @@ button { font-family: inherit; }
     updateSaveBar();
   }
 
+  // ── Per-tour-type dummy data ───────────────────────────────────────────
+  // Keyed by tour code. Mirrors CampusTourSetupModel fields.
+  const TOUR_TYPES_DATA = (() => {
+    const data = {};
+    function add(code, name, opts = {}) {
+      data[code] = {
+        tourType: code,
+        name,
+        reminderDays:     opts.reminderDays ?? 7,
+        warningThreshold: opts.warningThreshold ?? 80,
+        groupTour:        !!opts.groupTour,
+        confirmRequest:        opts.confirmRequest        || 'T-201 — Tour request received',
+        confirmation:          opts.confirmation          || 'T-202 — Tour confirmed',
+        cancellation:          opts.cancellation          || 'T-203 — Tour cancelled',
+        specialAssistance:     opts.specialAssistance     || 'T-204 — Special-assist request',
+        specialAssistCancel:   opts.specialAssistCancel   || '(none)',
+        reminder:              opts.reminder              || 'T-205 — Tour reminder',
+        tourAttended:          opts.tourAttended          || 'T-206 — Thanks for visiting',
+        tourDidNotAttend:      opts.tourDidNotAttend      || 'T-207 — Missed your tour',
+        warningThresholdEmail: opts.warningThresholdEmail || 'T-208 — Tour nearly full',
+        notApproved:           opts.notApproved           || '(none)',
+        smsReminder:           opts.smsReminder           || '',
+        inactive: !!opts.inactive
+      };
+    }
+
+    add('STANDARD',  'Standard Campus Tour',         { reminderDays: 7,  warningThreshold: 80,
+      smsReminder: 'Hi {Name}! Reminder: your campus tour is {Date} at {Time}. Reply CANCEL to opt out.' });
+    add('GROUP',     'Group Tour (10+ visitors)',    { reminderDays: 14, warningThreshold: 90, groupTour: true,
+      smsReminder: 'Reminder for {Name}: your group tour ({GroupSize}) is {Date} at {Time}. See you soon!' });
+    add('HONORS',    'Honors Program Tour',          { reminderDays: 5,  warningThreshold: 75,
+      confirmation: 'T-302 — Honors tour confirmed', reminder: 'T-305 — Honors tour reminder',
+      smsReminder: 'Your Honors Program tour is {Date} at {Time}. Meet at the Honors College front desk.' });
+    add('ATHLETICS', 'Athletics Recruitment Tour',   { reminderDays: 3,  warningThreshold: 70,
+      confirmation: 'T-402 — Athletics tour confirmed', tourAttended: 'T-406 — Athletics follow-up',
+      smsReminder: 'Athletics tour reminder for {Name}: {Date} at {Time}. Bring photo ID + cleats if visiting fields.' });
+    add('ARTS',      'Arts & Music Tour',            { reminderDays: 7,  warningThreshold: 80,
+      smsReminder: 'Hi {Name}! Your Arts & Music tour is {Date} at {Time}. Portfolio review optional, bring samples.' });
+    add('VIRTUAL',   'Virtual Tour (legacy)',        { reminderDays: 1,  warningThreshold: 95, inactive: true,
+      reminder: '(none)', warningThresholdEmail: '(none)' });
+
+    return data;
+  })();
+
+  function populateTourTypeDetail(code) {
+    const data = TOUR_TYPES_DATA[code];
+    if (!data) return;
+    const detail = $('.detail-content[data-type="tour-types"]');
+    if (!detail) return;
+
+    Object.entries(data).forEach(([key, value]) => {
+      const el = detail.querySelector('[data-field="' + key + '"]');
+      if (!el) return;
+
+      if (el.matches('input[type="checkbox"]')) {
+        el.checked = !!value;
+        el.dataset.original = el.checked ? '1' : '0';
+        el.closest('.check-row')?.classList.remove('is-dirty');
+      } else if (el.matches('select')) {
+        el.innerHTML = '<option>' + escapeHtml(String(value ?? '')) + '</option>';
+        el.dataset.original = el.value;
+      } else if (el.matches('textarea')) {
+        el.value = value || '';
+        el.dataset.original = el.value;
+      } else {
+        el.value = value ?? '';
+        el.dataset.original = el.value;
+      }
+      el.classList.remove('is-dirty');
+    });
+
+    const subtitle = detail.querySelector('.detail-pane__subtitle');
+    if (subtitle) {
+      const groupTag = data.groupTour ? 'Group tour' : 'Individual tour';
+      const status = data.inactive ? 'Inactive' : 'Active';
+      subtitle.textContent = 'Reminder ' + data.reminderDays + ' days out · Warning at ' + data.warningThreshold + '% capacity · ' + groupTag + ' · ' + status;
+    }
+
+    updateSaveBar();
+  }
+
+  // ── Per-missing-item dummy data ────────────────────────────────────────
+  const MISSING_ITEMS_DATA = (() => {
+    const data = {};
+    function add(id, item, group, webText, emailText, opts = {}) {
+      data['#' + id] = {
+        missingItemId: id,
+        missingItem: item,
+        missingItemGroup: group,
+        webText, emailText,
+        inactive: !!opts.inactive
+      };
+    }
+
+    add(101, 'Personal Statement',           'Application Documents',
+      'Upload a one-page personal statement (PDF) describing why you are applying to our program and what you hope to achieve.',
+      'Personal Statement: A one-page essay (PDF) describing your motivation for applying. Submit via your applicant portal.');
+    add(102, 'Application Fee Waiver',       'Application Documents',
+      'If you qualify for a fee waiver (free/reduced lunch, NACAC waiver, etc.), upload your documentation here.',
+      'Application Fee Waiver: Upload documentation if you qualify for an application fee waiver.');
+    add(103, 'Supplemental Essay',           'Application Documents',
+      'Some majors require an additional supplemental essay. Check your major requirements.',
+      'Supplemental Essay: Upload the supplemental essay required by your selected major.');
+    add(104, 'Activities & Awards List',     'Application Documents',
+      'List your extracurricular activities, leadership roles, and awards received.',
+      'Activities & Awards List: Provide a summary of your extracurricular activities and recognitions.');
+    add(142, 'Official SAT Scores',          'Standardized Tests',
+      'Request official SAT scores be sent directly from College Board (CEEB code 0000).',
+      'Official SAT Scores: Order scores via College Board. Our CEEB code is 0000.');
+    add(143, 'Official ACT Scores',          'Standardized Tests',
+      'Request official ACT scores be sent directly from ACT (institution code 0000).',
+      'Official ACT Scores: Order scores via ACT.org. Our institution code is 0000.');
+    add(144, 'TOEFL / IELTS (international)','Standardized Tests',
+      'International students whose first language is not English must submit TOEFL or IELTS scores.',
+      'TOEFL/IELTS: Required for international applicants. Send official scores from ETS or IELTS.');
+    add(201, 'Counselor Recommendation',     'Recommendations',
+      'Your school counselor should submit a recommendation via the Common App or our portal.',
+      'Counselor Recommendation: Have your counselor submit via Common App or our recommender portal.');
+    add(202, 'Teacher Recommendation',       'Recommendations',
+      'One recommendation from a high school teacher who has taught you in a core academic subject.',
+      'Teacher Recommendation: One letter from a high school teacher in a core academic subject.');
+    add(221, 'High School Transcript (official)', 'Transcripts',
+      'Official high school transcript must be sent directly from your school via mail or e-transcript service.',
+      'Official HS Transcript: Have your high school send your transcript directly to our admissions office.');
+    add(222, 'Mid-Year Report',              'Transcripts',
+      'Mid-year grades from your current senior-year courses, sent via your counselor.',
+      'Mid-Year Report: Your counselor will submit a mid-year report after fall-semester grades are posted.');
+    add(223, 'Final HS Transcript',          'Transcripts',
+      'Required after enrollment — your final, complete HS transcript showing graduation.',
+      'Final HS Transcript: Required after enrollment. Have your school send your final transcript.');
+    add(301, 'FAFSA Submitted',              'Financial Aid',
+      'Submit the Free Application for Federal Student Aid (FAFSA) at studentaid.gov. School code: 0000.',
+      'FAFSA: File at studentaid.gov using school code 0000. Required for federal aid consideration.');
+    add(302, 'CSS Profile',                  'Financial Aid',
+      'The CSS Profile is required for institutional aid. Submit via College Board.',
+      'CSS Profile: Required for institutional aid. Submit via College Board (cssprofile.collegeboard.org).');
+    add(303, 'Verification Documents',       'Financial Aid',
+      'If selected for verification, upload requested tax documents and forms.',
+      'Verification: If selected, you will be asked to provide tax forms and verification documents.',
+      { inactive: true });
+
+    return data;
+  })();
+
+  function populateMissingItemDetail(key) {
+    const data = MISSING_ITEMS_DATA[key];
+    if (!data) return;
+    const detail = $('.detail-content[data-type="missing-items"]');
+    if (!detail) return;
+
+    Object.entries(data).forEach(([k, value]) => {
+      const el = detail.querySelector('[data-field="' + k + '"]');
+      if (!el) return;
+
+      if (el.matches('input[type="checkbox"]')) {
+        el.checked = !!value;
+        el.dataset.original = el.checked ? '1' : '0';
+        el.closest('.check-row')?.classList.remove('is-dirty');
+      } else if (el.matches('select')) {
+        el.innerHTML = '<option>' + escapeHtml(String(value ?? '')) + '</option>';
+        el.dataset.original = el.value;
+      } else if (el.matches('textarea')) {
+        el.value = value || '';
+        el.dataset.original = el.value;
+      } else {
+        el.value = value ?? '';
+        el.dataset.original = el.value;
+      }
+      el.classList.remove('is-dirty');
+    });
+
+    const eyebrow = detail.querySelector('.detail-pane__eyebrow');
+    const title   = detail.querySelector('.detail-pane__title h2');
+    const subtitle = detail.querySelector('.detail-pane__subtitle');
+    if (eyebrow) eyebrow.textContent = 'MISSING ITEM · #' + data.missingItemId;
+    if (title)   title.textContent   = data.missingItem;
+    if (subtitle) {
+      subtitle.textContent = 'Group: ' + data.missingItemGroup + ' · ' + (data.inactive ? 'Inactive' : 'Active');
+    }
+
+    updateSaveBar();
+  }
+
+  // ── Per-default-mailing dummy data ─────────────────────────────────────
+  const DEFAULT_MAILINGS_DATA = (() => {
+    const data = {};
+    function add(code, description, type, id) {
+      data[code] = { mailingCode: code, mailingDescription: description, mailingType: type, mailingId: id };
+    }
+
+    add('ADMIT_LTR',    'Standard Admission Letter',    'Decision',     142);
+    add('DENY_LTR',     'Denial Letter',                'Decision',     143);
+    add('WAITLIST_LTR', 'Waitlist Notification',        'Decision',     144);
+    add('DEPOSIT_RCPT', 'Deposit Receipt',              'Confirmation', 201);
+    add('WELCOME_PKT',  'Welcome Packet',               'Onboarding',   202);
+    add('HOUSING_APP',  'Housing Application Form',     'Forms',        221);
+    add('ORIENTATION',  'Orientation Invitation',       'Onboarding',   222);
+    add('FA_AWARD',     'Financial Aid Award Letter',   'Financial',    223);
+    add('TXN_RECEIPT',  'Transaction Receipt',          'Confirmation', 224);
+    add('SCHL_AWARD',   'Scholarship Award Letter',     'Decision',     225);
+
+    return data;
+  })();
+
+  function populateDefaultMailingDetail(code) {
+    const data = DEFAULT_MAILINGS_DATA[code];
+    if (!data) return;
+    const detail = $('.detail-content[data-type="default-mailings"]');
+    if (!detail) return;
+
+    Object.entries(data).forEach(([key, value]) => {
+      const el = detail.querySelector('[data-field="' + key + '"]');
+      if (!el) return;
+
+      if (el.matches('select')) {
+        el.innerHTML = '<option>' + escapeHtml(String(value ?? '')) + '</option>';
+        el.dataset.original = el.value;
+      } else {
+        el.value = value ?? '';
+        el.dataset.original = el.value;
+      }
+      el.classList.remove('is-dirty');
+    });
+
+    const eyebrow = detail.querySelector('.detail-pane__eyebrow');
+    const title   = detail.querySelector('.detail-pane__title h2');
+    const subtitle = detail.querySelector('.detail-pane__subtitle');
+    if (eyebrow) eyebrow.textContent = 'DEFAULT MAILING · ' + data.mailingCode;
+    if (title)   title.textContent   = data.mailingDescription;
+    if (subtitle) subtitle.textContent = 'Type: ' + data.mailingType + ' · ID ' + data.mailingId;
+
+    updateSaveBar();
+  }
+
   // ── Per-college dummy data for Colleges ─────────────────────────────────
   // Keyed by CEEB. Mirrors the original component's visible fields plus the
   // model-only Tier/Phone that my mockup surfaces.
@@ -5199,6 +5925,12 @@ button { font-family: inherit; }
         populateCollegeDetail(data.primary);
       } else if (type === 'general-codes' && !row.dataset.pendingNew) {
         populateGeneralCodesDetail(data.primary);
+      } else if (type === 'tour-types' && !row.dataset.pendingNew) {
+        populateTourTypeDetail(data.primary);
+      } else if (type === 'missing-items' && !row.dataset.pendingNew) {
+        populateMissingItemDetail(data.primary);
+      } else if (type === 'default-mailings' && !row.dataset.pendingNew) {
+        populateDefaultMailingDetail(data.primary);
       } else {
         const inactiveCb = $('.detail-content[data-type="' + type + '"] input[type="checkbox"][data-field="inactive"]');
         if (inactiveCb) {
@@ -5537,6 +6269,9 @@ button { font-family: inherit; }
   populateHighSchoolDetail('370003');
   populateCollegeDetail('005156');
   populateGeneralCodesDetail('RACE');
+  populateTourTypeDetail('STANDARD');
+  populateMissingItemDetail('#101');
+  populateDefaultMailingDetail('ADMIT_LTR');
   captureInitialCheckboxStates();
 
   updateSaveBar();
