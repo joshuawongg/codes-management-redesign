@@ -1348,6 +1348,557 @@ button { font-family: inherit; }
 .list-content.is-active { display: flex; flex-direction: column; height: 100%; }
 
 /* ----------------------------------------------------------------------------
+   Email template picker (modal)
+   Opened by the pencil icon next to email-template selects in Tour Types.
+   Compressed version of the full email-template search UI: search input +
+   grid of template cards.
+   ------------------------------------------------------------------------- */
+
+.tpl-picker-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tpl-fade-in 120ms ease;
+}
+
+@keyframes tpl-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.tpl-picker {
+  width: min(820px, 92vw);
+  max-height: 80vh;
+  background: var(--color-surface);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.32);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: tpl-slide-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes tpl-slide-in {
+  from { transform: translateY(8px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+.tpl-picker__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+
+.tpl-picker__title {
+  font-size: var(--fz-h3);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.tpl-picker__count {
+  font-size: var(--fz-caption);
+  color: var(--color-text-muted);
+}
+
+.tpl-picker__close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tpl-picker__close:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text-primary);
+}
+
+.tpl-picker__search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px 12px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.tpl-picker__search-row i {
+  color: var(--color-text-muted);
+  font-size: 14px;
+}
+.tpl-picker__search-row input {
+  flex: 1;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: var(--fz-small);
+  color: var(--color-text-primary);
+  background: var(--color-surface);
+  outline: none;
+}
+.tpl-picker__search-row input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.tpl-picker__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px 18px 18px;
+  background: var(--color-surface-alt);
+}
+
+.tpl-picker__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.tpl-picker__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 40px 20px;
+  color: var(--color-text-muted);
+}
+.tpl-picker__empty i { font-size: 28px; opacity: 0.35; }
+.tpl-picker__empty span { font-size: var(--fz-small); }
+
+.tpl-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--color-surface);
+  text-align: left;
+  font-family: inherit;
+  transition: border-color 100ms ease, box-shadow 100ms ease, transform 100ms ease;
+}
+.tpl-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.10);
+  transform: translateY(-1px);
+}
+.tpl-card:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.tpl-card__thumb {
+  height: 86px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  margin-bottom: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.tpl-card__thumb-header {
+  height: 22px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  position: relative;
+  flex-shrink: 0;
+}
+.tpl-card__thumb-header::before {
+  content: 'UNIVERSITY';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.tpl-card__thumb--draft .tpl-card__thumb-header {
+  background: linear-gradient(135deg, var(--color-text-muted), #5a6970);
+}
+
+.tpl-card__thumb-body {
+  flex: 1;
+  padding: 8px 10px 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tpl-card__thumb-line {
+  height: 4px;
+  background: var(--color-text-muted);
+  opacity: 0.2;
+  border-radius: 2px;
+}
+.tpl-card__thumb-line--title {
+  height: 6px;
+  background: var(--color-text-primary);
+  opacity: 0.45;
+  width: 70%;
+  margin-bottom: 2px;
+}
+.tpl-card__thumb-line--short  { width: 60%; }
+.tpl-card__thumb-line--shorter { width: 40%; }
+
+.tpl-card__thumb-cta {
+  width: 36%;
+  height: 7px;
+  background: var(--accent);
+  opacity: 0.7;
+  border-radius: 2px;
+  margin-top: 4px;
+}
+
+/* ============================================================================
+   Email Template Editor (full modal)
+   Opened from the eye icon — mock TinyMCE-style editor with subject,
+   toolbar, canvas preview, and variables sidebar.
+   ========================================================================== */
+
+.tpl-editor-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.6);
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: tpl-fade-in 120ms ease;
+}
+
+.tpl-editor {
+  width: min(1100px, 94vw);
+  height: min(720px, 90vh);
+  background: var(--color-surface);
+  border-radius: var(--r-lg);
+  box-shadow: 0 24px 64px rgba(15, 23, 42, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: tpl-slide-in 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tpl-editor__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+}
+.tpl-editor__title {
+  font-size: var(--fz-h3);
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+.tpl-editor__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fz-caption);
+  color: var(--color-text-muted);
+  font-family: 'Consolas', 'Fira Code', monospace;
+}
+.tpl-editor__close {
+  margin-left: auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--r-sm);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.tpl-editor__close:hover {
+  background: var(--color-surface-alt);
+  color: var(--color-text-primary);
+}
+
+.tpl-editor__subject {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  border-bottom: 1px solid var(--color-border);
+  flex-shrink: 0;
+  background: var(--color-surface-alt);
+}
+.tpl-editor__subject-label {
+  font-size: var(--fz-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 600;
+}
+.tpl-editor__subject input {
+  flex: 1;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  font-family: inherit;
+  font-size: var(--fz-small);
+  outline: none;
+  background: var(--color-surface);
+}
+.tpl-editor__subject input:focus {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-focus);
+}
+
+.tpl-editor__body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  min-height: 0;
+}
+
+.tpl-editor__main {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--color-border);
+}
+
+.tpl-editor__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+.tpl-toolbar-btn {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  border-radius: var(--r-sm);
+  font-size: 12px;
+}
+.tpl-toolbar-btn:hover {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+.tpl-toolbar-btn.is-active {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.tpl-toolbar-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-border);
+  margin: 0 4px;
+}
+.tpl-toolbar-select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  background: var(--color-surface);
+  font-size: var(--fz-caption);
+  color: var(--color-text-secondary);
+}
+
+.tpl-editor__canvas {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  background: #f0f2f5;
+}
+
+.tpl-mock-email {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  border-radius: var(--r-md);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.1);
+  overflow: hidden;
+}
+
+.tpl-mock-email__header {
+  background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+  padding: 22px 24px;
+  text-align: center;
+  color: #ffffff;
+}
+.tpl-mock-email__brand {
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.tpl-mock-email__brand-sub {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+
+.tpl-mock-email__body {
+  padding: 28px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #333333;
+}
+.tpl-mock-email__body h2 {
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px;
+  color: #1f2937;
+}
+.tpl-mock-email__body p {
+  margin: 0 0 14px;
+}
+.tpl-mock-email__var {
+  display: inline-block;
+  padding: 1px 7px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  border-radius: var(--r-sm);
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tpl-mock-email__cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: var(--r-md);
+  font-weight: 600;
+  text-decoration: none;
+  margin: 8px 0 12px;
+}
+
+.tpl-mock-email__footer {
+  padding: 18px 28px;
+  background: #fafbfc;
+  border-top: 1px solid #ececec;
+  font-size: 11px;
+  color: #73879c;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.tpl-editor__sidebar {
+  padding: 16px 14px;
+  overflow-y: auto;
+  background: var(--color-surface-alt);
+}
+.tpl-editor__sidebar-title {
+  font-size: var(--fz-caption);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--color-text-muted);
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+.tpl-editor__sidebar-hint {
+  font-size: var(--fz-caption);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  margin: 0 0 12px;
+}
+.tpl-var-chip {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  margin-bottom: 4px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-sm);
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 100ms, background 100ms;
+}
+.tpl-var-chip:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 6%, var(--color-surface));
+  color: var(--accent);
+}
+
+.tpl-editor__footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid var(--color-border);
+  background: var(--color-surface-alt);
+  flex-shrink: 0;
+}
+.tpl-editor__footer-spacer { flex: 1; }
+
+.tpl-card__id-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--fz-caption);
+}
+.tpl-card__id {
+  font-family: 'Consolas', 'Fira Code', monospace;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+.tpl-card__group {
+  margin-left: auto;
+  color: var(--color-text-muted);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.tpl-card__title {
+  font-size: var(--fz-small);
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tpl-card__desc {
+  font-size: var(--fz-caption);
+  color: var(--color-text-muted);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ----------------------------------------------------------------------------
    Inline create form (inside list pane)
    Mirrors System Constants' .sc-create — dashed-accent card at top of list.
    ------------------------------------------------------------------------- */
@@ -3875,70 +4426,70 @@ button { font-family: inherit; }
                   <label class="field__label">Confirm Request</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="confirmRequest" style="flex:1;"><option>T-201 — Tour request received</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Confirmation Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="confirmation" style="flex:1;"><option>T-202 — Tour confirmed</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Cancellation Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="cancellation" style="flex:1;"><option>T-203 — Tour cancelled</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Special Assistance Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="specialAssistance" style="flex:1;"><option>T-204 — Special-assist request</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Cancel Special Assistance</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="specialAssistCancel" style="flex:1;"><option>(none)</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Reminder Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="reminder" style="flex:1;"><option>T-205 — Tour reminder</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Tour Attended Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="tourAttended" style="flex:1;"><option>T-206 — Thanks for visiting</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">No-Show Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="tourDidNotAttend" style="flex:1;"><option>T-207 — Missed your tour</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Warning Threshold Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="warningThresholdEmail" style="flex:1;"><option>T-208 — Tour nearly full</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template"><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
                 <div class="field">
                   <label class="field__label">Not Approved Email</label>
                   <div style="display:flex; gap:6px;">
                     <select class="field__select" data-field="notApproved" style="flex:1;"><option>(none)</option></select>
-                    <button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
+                    <button class="btn btn--ghost btn--icon btn--sm" title="Change template" data-template-edit><i class="fa fa-pencil"></i></button><button class="btn btn--ghost btn--icon btn--sm" title="Preview template" disabled><i class="fa fa-eye"></i></button>
                   </div>
                 </div>
               </div>
@@ -4134,6 +4685,125 @@ button { font-family: inherit; }
 </div>
   </div><!-- /.app-main -->
 </div><!-- /.app-shell -->
+
+<!-- ════════════════════════════════════════════════════════════════
+     Email Template Picker — compressed version of the full template
+     search. Opens from the pencil icon next to any email-template
+     field in Tour Types.
+     ═════════════════════════════════════════════════════════════ -->
+<div class="tpl-picker-overlay" id="tpl-picker" hidden>
+  <div class="tpl-picker" role="dialog" aria-label="Choose Email Template">
+    <div class="tpl-picker__header">
+      <i class="fa fa-envelope-o" style="color:var(--accent);"></i>
+      <span class="tpl-picker__title">Choose Email Template</span>
+      <span class="tpl-picker__count" id="tpl-picker-count"></span>
+      <button class="tpl-picker__close" data-tpl-close title="Close (Esc)">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+    <div class="tpl-picker__search-row">
+      <i class="fa fa-search"></i>
+      <input id="tpl-picker-search"
+             type="text"
+             placeholder="Search templates by name, ID, or group…"
+             autocomplete="off">
+    </div>
+    <div class="tpl-picker__body">
+      <div class="tpl-picker__grid" id="tpl-picker-grid"></div>
+      <div class="tpl-picker__empty" id="tpl-picker-empty" hidden>
+        <i class="fa fa-search"></i>
+        <span>No templates match your search.</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     Email Template Editor — opened from the eye icon in Tour Types.
+     Mock rich-text editor with subject, toolbar, canvas preview,
+     and variables sidebar.
+     ═════════════════════════════════════════════════════════════ -->
+<div class="tpl-editor-overlay" id="tpl-editor" hidden>
+  <div class="tpl-editor" role="dialog" aria-label="Email Template Editor">
+    <div class="tpl-editor__header">
+      <i class="fa fa-pencil-square-o" style="color:var(--accent);"></i>
+      <span class="tpl-editor__title" id="tpl-editor-title">Tour Confirmed</span>
+      <span class="tpl-editor__meta">
+        <span id="tpl-editor-id">T-202</span>
+        <span class="pill pill--success" id="tpl-editor-status">Active</span>
+      </span>
+      <button class="tpl-editor__close" data-tpl-editor-close title="Close (Esc)">
+        <i class="fa fa-times"></i>
+      </button>
+    </div>
+
+    <div class="tpl-editor__subject">
+      <span class="tpl-editor__subject-label">Subject</span>
+      <input type="text" id="tpl-editor-subject" value="Your campus tour is confirmed!">
+    </div>
+
+    <div class="tpl-editor__body">
+      <div class="tpl-editor__main">
+        <div class="tpl-editor__toolbar">
+          <select class="tpl-toolbar-select" title="Paragraph format">
+            <option>Paragraph</option>
+            <option>Heading 1</option>
+            <option>Heading 2</option>
+            <option>Heading 3</option>
+          </select>
+          <span class="tpl-toolbar-divider"></span>
+          <button class="tpl-toolbar-btn" title="Bold"><i class="fa fa-bold"></i></button>
+          <button class="tpl-toolbar-btn" title="Italic"><i class="fa fa-italic"></i></button>
+          <button class="tpl-toolbar-btn" title="Underline"><i class="fa fa-underline"></i></button>
+          <button class="tpl-toolbar-btn" title="Strikethrough"><i class="fa fa-strikethrough"></i></button>
+          <span class="tpl-toolbar-divider"></span>
+          <button class="tpl-toolbar-btn" title="Bullet list"><i class="fa fa-list-ul"></i></button>
+          <button class="tpl-toolbar-btn" title="Numbered list"><i class="fa fa-list-ol"></i></button>
+          <span class="tpl-toolbar-divider"></span>
+          <button class="tpl-toolbar-btn" title="Align left"><i class="fa fa-align-left"></i></button>
+          <button class="tpl-toolbar-btn" title="Align center"><i class="fa fa-align-center"></i></button>
+          <button class="tpl-toolbar-btn" title="Align right"><i class="fa fa-align-right"></i></button>
+          <span class="tpl-toolbar-divider"></span>
+          <button class="tpl-toolbar-btn" title="Link"><i class="fa fa-link"></i></button>
+          <button class="tpl-toolbar-btn" title="Image"><i class="fa fa-image"></i></button>
+          <button class="tpl-toolbar-btn" title="Table"><i class="fa fa-table"></i></button>
+          <span class="tpl-toolbar-divider"></span>
+          <button class="tpl-toolbar-btn" title="Source HTML"><i class="fa fa-code"></i></button>
+          <button class="tpl-toolbar-btn" title="Preview" style="margin-left:auto;"><i class="fa fa-eye"></i></button>
+        </div>
+
+        <div class="tpl-editor__canvas" id="tpl-editor-canvas">
+          <!-- Mock email canvas — populated by JS -->
+        </div>
+      </div>
+
+      <aside class="tpl-editor__sidebar">
+        <h4 class="tpl-editor__sidebar-title">Merge Variables</h4>
+        <p class="tpl-editor__sidebar-hint">Click a variable to insert it at the cursor position.</p>
+        <button class="tpl-var-chip">{{FirstName}}</button>
+        <button class="tpl-var-chip">{{LastName}}</button>
+        <button class="tpl-var-chip">{{TourType}}</button>
+        <button class="tpl-var-chip">{{TourDate}}</button>
+        <button class="tpl-var-chip">{{TourTime}}</button>
+        <button class="tpl-var-chip">{{TourLocation}}</button>
+        <button class="tpl-var-chip">{{ConfirmLink}}</button>
+        <button class="tpl-var-chip">{{CancelLink}}</button>
+        <button class="tpl-var-chip">{{ContactEmail}}</button>
+        <button class="tpl-var-chip">{{ContactPhone}}</button>
+        <button class="tpl-var-chip">{{UnsubscribeLink}}</button>
+      </aside>
+    </div>
+
+    <div class="tpl-editor__footer">
+      <span style="font-size:var(--fz-caption); color:var(--color-text-muted);">
+        <i class="fa fa-info-circle"></i> Last edited Apr 22, 2026 · by Sarah Johnson
+      </span>
+      <div class="tpl-editor__footer-spacer"></div>
+      <button class="btn btn--ghost btn--sm" data-tpl-editor-close>Cancel</button>
+      <button class="btn btn--primary btn--sm" data-tpl-editor-save><i class="fa fa-check"></i> Save Changes</button>
+    </div>
+  </div>
+</div>
 
 <script>
 /* ============================================================================
@@ -6026,6 +6696,269 @@ button { font-family: inherit; }
     if (e.target.matches('.toolbar-filter')) {
       applyMiddleListFilter();
     }
+  });
+
+  // ── Email Template Picker ──────────────────────────────────────────────────
+  // Compressed version of the full email-template search: a popup with a
+  // search input + grid of template cards. Triggered by the pencil icon next
+  // to any email-template select.
+  const SAMPLE_TEMPLATES = [
+    { id: 'T-201', title: 'Tour Request Received',        group: 'Tours',             status: 'Active', desc: 'Sent when a visitor first submits a tour request — acknowledges receipt.' },
+    { id: 'T-202', title: 'Tour Confirmed',                group: 'Tours',             status: 'Active', desc: 'Confirmation email once a tour booking is approved, with date/time/location.' },
+    { id: 'T-203', title: 'Tour Cancelled',                group: 'Tours',             status: 'Active', desc: 'Notifies the visitor that their tour has been cancelled and offers rescheduling.' },
+    { id: 'T-204', title: 'Special Assistance Request',    group: 'Tours',             status: 'Active', desc: 'Acknowledges a special-assistance accommodation request and outlines next steps.' },
+    { id: 'T-205', title: 'Tour Reminder',                 group: 'Tours',             status: 'Active', desc: 'Reminder email sent N days before the tour with what to expect and parking info.' },
+    { id: 'T-206', title: 'Thanks for Visiting',           group: 'Tours',             status: 'Active', desc: 'Post-tour thank-you with next steps for applying or scheduling a follow-up.' },
+    { id: 'T-207', title: 'Missed Your Tour',              group: 'Tours',             status: 'Active', desc: 'No-show follow-up offering rescheduling and inviting the visitor back.' },
+    { id: 'T-208', title: 'Tour Nearly Full',              group: 'Tours',             status: 'Draft',  desc: 'Operations alert sent when registrations reach the configured warning threshold.' },
+    { id: 'T-301', title: 'Welcome to Application',        group: 'Application',       status: 'Active', desc: 'Standard welcome email upon application start with portal access info.' },
+    { id: 'T-302', title: 'Honors Tour Confirmation',      group: 'Tours · Honors',    status: 'Active', desc: 'Honors-program tour confirmation with meeting location and program prep notes.' },
+    { id: 'T-305', title: 'Honors Tour Reminder',          group: 'Tours · Honors',    status: 'Active', desc: 'Honors-specific tour reminder with program highlights to expect.' },
+    { id: 'T-402', title: 'Athletics Tour Confirmed',      group: 'Tours · Athletics', status: 'Active', desc: 'Confirmation for athletics recruitment tours with coach contact info.' },
+    { id: 'T-406', title: 'Athletics Follow-Up',           group: 'Tours · Athletics', status: 'Active', desc: 'Post-tour follow-up for athletic prospects including recruiter outreach.' },
+    { id: 'T-501', title: 'Open House Invitation',         group: 'Events',            status: 'Active', desc: 'Mass invitation for the annual open house event with RSVP link.' },
+    { id: 'T-502', title: 'Open House Reminder',           group: 'Events',            status: 'Draft',  desc: 'Day-before reminder for open house attendees with directions.' },
+    { id: 'T-601', title: 'Application Received',          group: 'Application',       status: 'Active', desc: 'Receipt confirmation after an application is submitted.' }
+  ];
+
+  const tplPicker      = $('#tpl-picker');
+  const tplPickerGrid  = $('#tpl-picker-grid');
+  const tplPickerEmpty = $('#tpl-picker-empty');
+  const tplPickerSearch = $('#tpl-picker-search');
+  const tplPickerCount = $('#tpl-picker-count');
+  let pendingPickTarget = null;
+
+  function renderTemplatePicker(query) {
+    const q = (query || '').trim().toLowerCase();
+    const visible = SAMPLE_TEMPLATES.filter(t => {
+      if (!q) return true;
+      return (t.id + ' ' + t.title + ' ' + t.group).toLowerCase().includes(q);
+    });
+
+    tplPickerGrid.innerHTML = visible.map(t => `
+      <button class="tpl-card" data-tpl-id="${escapeHtml(t.id)}" data-tpl-title="${escapeHtml(t.title)}">
+        <div class="tpl-card__thumb ${t.status === 'Draft' ? 'tpl-card__thumb--draft' : ''}">
+          <div class="tpl-card__thumb-header"></div>
+          <div class="tpl-card__thumb-body">
+            <div class="tpl-card__thumb-line tpl-card__thumb-line--title"></div>
+            <div class="tpl-card__thumb-line"></div>
+            <div class="tpl-card__thumb-line tpl-card__thumb-line--short"></div>
+            <div class="tpl-card__thumb-line tpl-card__thumb-line--shorter"></div>
+            <div class="tpl-card__thumb-cta"></div>
+          </div>
+        </div>
+        <div class="tpl-card__id-row">
+          <span class="tpl-card__id">${escapeHtml(t.id)}</span>
+          <span class="pill ${t.status === 'Active' ? 'pill--success' : 'pill--inactive'}">${escapeHtml(t.status)}</span>
+          <span class="tpl-card__group">${escapeHtml(t.group)}</span>
+        </div>
+        <div class="tpl-card__title">${escapeHtml(t.title)}</div>
+        <div class="tpl-card__desc">${escapeHtml(t.desc)}</div>
+      </button>
+    `).join('');
+
+    tplPickerGrid.hidden = visible.length === 0;
+    tplPickerEmpty.hidden = visible.length !== 0;
+    tplPickerCount.textContent = visible.length + ' of ' + SAMPLE_TEMPLATES.length;
+  }
+
+  function openTemplatePicker(targetSelect) {
+    pendingPickTarget = targetSelect;
+    tplPickerSearch.value = '';
+    renderTemplatePicker('');
+    tplPicker.hidden = false;
+    setTimeout(() => tplPickerSearch.focus(), 0);
+  }
+
+  function closeTemplatePicker() {
+    tplPicker.hidden = true;
+    pendingPickTarget = null;
+  }
+
+  // Pencil icon → open picker, target the sibling select
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-template-edit]');
+    if (!btn) return;
+    const select = btn.parentElement?.querySelector('select');
+    if (!select) return;
+    openTemplatePicker(select);
+  });
+
+  // Card click → apply selection, mark dirty if changed, close
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('.tpl-card');
+    if (!card || !pendingPickTarget) return;
+    const id = card.dataset.tplId;
+    const title = card.dataset.tplTitle;
+    const newValue = id + ' — ' + title;
+    const original = pendingPickTarget.dataset.original;
+    pendingPickTarget.innerHTML = '<option>' + escapeHtml(newValue) + '</option>';
+    if (original !== undefined && newValue !== original) {
+      pendingPickTarget.classList.add('is-dirty');
+    } else {
+      pendingPickTarget.classList.remove('is-dirty');
+    }
+    updateSaveBar();
+    closeTemplatePicker();
+  });
+
+  // Close button
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tpl-close]')) {
+      closeTemplatePicker();
+    }
+  });
+
+  // Click outside the picker (on the overlay) → close
+  tplPicker.addEventListener('click', (e) => {
+    if (e.target === tplPicker) closeTemplatePicker();
+  });
+
+  // Esc closes the picker (handled in the global keydown handler too, but
+  // do it here for completeness)
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !tplPicker.hidden) {
+      closeTemplatePicker();
+    }
+  });
+
+  // Search input — live filter
+  tplPickerSearch.addEventListener('input', (e) => {
+    renderTemplatePicker(e.target.value);
+  });
+
+  // ── Email Template Editor (mock TinyMCE) ───────────────────────────────────
+  const tplEditor       = $('#tpl-editor');
+  const tplEditorTitle  = $('#tpl-editor-title');
+  const tplEditorIdEl   = $('#tpl-editor-id');
+  const tplEditorStatus = $('#tpl-editor-status');
+  const tplEditorSubj   = $('#tpl-editor-subject');
+  const tplEditorCanvas = $('#tpl-editor-canvas');
+
+  // Per-template canvas content — keyed by template ID. Mocks what a counselor
+  // would see when opening this template in the editor.
+  function buildEmailBody(template) {
+    const id = template?.id || '';
+    const title = template?.title || 'Email Template';
+
+    // Choose a body matching the template's purpose
+    let greeting = 'Hi <span class="tpl-mock-email__var">{{FirstName}}</span>,';
+    let intro = '';
+    let cta = 'View Details';
+    let closing = 'Looking forward to seeing you!';
+
+    if (/Request/i.test(id) || /Request/i.test(title)) {
+      intro = 'Thanks for requesting a campus tour! We have received your request for a <strong>{{TourType}}</strong> tour on <span class="tpl-mock-email__var">{{TourDate}}</span> at <span class="tpl-mock-email__var">{{TourTime}}</span>.<br><br>Our team is reviewing your request and will send a confirmation shortly.';
+      cta = 'View Request Status';
+      closing = 'We will be in touch within 1–2 business days.';
+    } else if (/Confirm/i.test(title) || id === 'T-202' || id === 'T-302' || id === 'T-402') {
+      intro = 'Your campus tour is confirmed! Here are the details:<br><br><strong>Tour Type:</strong> <span class="tpl-mock-email__var">{{TourType}}</span><br><strong>Date:</strong> <span class="tpl-mock-email__var">{{TourDate}}</span><br><strong>Time:</strong> <span class="tpl-mock-email__var">{{TourTime}}</span><br><strong>Location:</strong> <span class="tpl-mock-email__var">{{TourLocation}}</span>';
+      cta = 'Add to Calendar';
+    } else if (/Cancel/i.test(title)) {
+      intro = 'Your campus tour scheduled for <span class="tpl-mock-email__var">{{TourDate}}</span> has been cancelled.<br><br>We are sorry for the inconvenience. You can reschedule any time by clicking the button below.';
+      cta = 'Reschedule My Tour';
+      closing = 'Hope to see you soon!';
+    } else if (/Reminder/i.test(title)) {
+      intro = 'This is a friendly reminder that your campus tour is coming up on <span class="tpl-mock-email__var">{{TourDate}}</span> at <span class="tpl-mock-email__var">{{TourTime}}</span>.<br><br>Plan to arrive 10–15 minutes early to check in at <span class="tpl-mock-email__var">{{TourLocation}}</span>.';
+      cta = 'View Tour Details';
+    } else if (/Attended|Thanks/i.test(title)) {
+      intro = 'Thank you for visiting our campus today! We hope you enjoyed your tour and got a feel for what makes our community special.<br><br>If you have any questions or would like to learn more about applying, our admissions team is here to help.';
+      cta = 'Start an Application';
+      closing = 'Best wishes on your college search!';
+    } else if (/Missed|No.?Show/i.test(title)) {
+      intro = 'We noticed you were not able to make it to your tour on <span class="tpl-mock-email__var">{{TourDate}}</span>. We understand life happens!<br><br>If you would still like to visit our campus, you can reschedule anytime.';
+      cta = 'Schedule a New Tour';
+    } else if (/Special.?Assist/i.test(title)) {
+      intro = 'We have received your request for special-assistance accommodations for your upcoming tour. Our accessibility team will reach out within 24 hours to confirm details.';
+      cta = 'View Accessibility Info';
+    } else if (/Warning|Nearly/i.test(title)) {
+      intro = 'The <strong>{{TourType}}</strong> tour on <span class="tpl-mock-email__var">{{TourDate}}</span> has reached its warning threshold (80% capacity). Operations may want to add additional capacity or close registration soon.';
+      cta = 'Manage Tour Capacity';
+      closing = 'Sent from Tour Operations';
+    } else {
+      intro = 'This email template is used to communicate with applicants and visitors. Customize the content as needed for your institution.';
+    }
+
+    return `
+      <div class="tpl-mock-email">
+        <div class="tpl-mock-email__header">
+          <div class="tpl-mock-email__brand">UNIVERSITY</div>
+          <div class="tpl-mock-email__brand-sub">ADMISSIONS &amp; ENROLLMENT</div>
+        </div>
+        <div class="tpl-mock-email__body">
+          <h2>${escapeHtml(title)}</h2>
+          <p>${greeting}</p>
+          <p>${intro}</p>
+          <p style="text-align:center; margin: 20px 0;">
+            <a class="tpl-mock-email__cta" href="#">${escapeHtml(cta)}</a>
+          </p>
+          <p>${closing}</p>
+          <p style="margin-top:24px;">Sincerely,<br>The Admissions Team<br><span class="tpl-mock-email__var">{{ContactEmail}}</span></p>
+        </div>
+        <div class="tpl-mock-email__footer">
+          University · 1 Education Way · College Town, USA<br>
+          <a href="#" style="color: var(--accent);">Unsubscribe</a> · <a href="#" style="color: var(--accent);">Preferences</a>
+        </div>
+      </div>
+    `;
+  }
+
+  function openTemplateEditor(targetSelect) {
+    const value = targetSelect?.value || targetSelect?.options[0]?.textContent || '';
+    const match = value.match(/^([A-Z]-\d+)\s*[—-]\s*(.+)/);
+    const id = match?.[1] || '';
+    const title = match?.[2]?.trim() || value;
+    const template = SAMPLE_TEMPLATES.find(t => t.id === id) || { id, title, status: 'Active', desc: '' };
+
+    tplEditorTitle.textContent = template.title;
+    tplEditorIdEl.textContent  = template.id || '—';
+    tplEditorStatus.textContent = template.status;
+    tplEditorStatus.className   = 'pill ' + (template.status === 'Active' ? 'pill--success' : 'pill--inactive');
+    tplEditorSubj.value = template.title;
+    tplEditorCanvas.innerHTML = buildEmailBody(template);
+
+    tplEditor.hidden = false;
+  }
+
+  function closeTemplateEditor() {
+    tplEditor.hidden = true;
+  }
+
+  // Eye icon → open editor with the currently selected template's content
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[title="Preview template"]');
+    if (!btn || btn.disabled) return;
+    const select = btn.parentElement?.querySelector('select');
+    if (!select) return;
+    openTemplateEditor(select);
+  });
+
+  // Close handlers
+  document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-tpl-editor-close]')) closeTemplateEditor();
+    if (e.target.closest('[data-tpl-editor-save]')) {
+      // For the mock, just close — a real save would commit the editor content
+      closeTemplateEditor();
+    }
+  });
+  tplEditor.addEventListener('click', (e) => {
+    if (e.target === tplEditor) closeTemplateEditor();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !tplEditor.hidden) closeTemplateEditor();
+  });
+
+  // Variable chip click → insert into subject field at cursor (mock)
+  document.addEventListener('click', (e) => {
+    const chip = e.target.closest('.tpl-var-chip');
+    if (!chip) return;
+    const variable = chip.textContent;
+    const subj = tplEditorSubj;
+    const start = subj.selectionStart ?? subj.value.length;
+    const end   = subj.selectionEnd ?? subj.value.length;
+    subj.value = subj.value.slice(0, start) + variable + subj.value.slice(end);
+    subj.focus();
+    subj.selectionStart = subj.selectionEnd = start + variable.length;
   });
 
   // ── College Board lookup button → opens BigFuture college search ───────────
